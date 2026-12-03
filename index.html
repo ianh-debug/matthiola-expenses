@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Matthiola Expenses Form</title>
+  <link rel="icon" type="image/png" href="badge.png" />
+  <link rel="apple-touch-icon" href="badge.png" />
+  <meta name="theme-color" content="#fe7201" />
+  <style>
+    :root {
+      --primary: #fe7201;
+      --primary-dark: #e06300;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --border: #cbd5e1;
+      --success: #15803d;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 12px; }
+    .container { max-width: 680px; margin: 0 auto; background: var(--card); border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; }
+    header { background: #fe7201; color: #fff; padding: 20px 16px; text-align: center; }
+    header img { width: 88px; height: auto; background: #fff; border-radius: 14px; padding: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.25); }
+    header h1 { margin: 10px 0 4px; font-size: 1.5rem; letter-spacing: 0.5px; }
+    header p { margin: 0; font-size: 0.9rem; opacity: 0.95; }
+    form { padding: 20px 16px 28px; display: flex; flex-direction: column; gap: 18px; }
+
+    .row-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: end; }
+    .row-2 > div { min-width: 0; }
+    @media (max-width: 560px) { .row-2 { grid-template-columns: minmax(0, 1fr); } }
+
+    label { display: block; font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; color: var(--text); }
+    .hint { font-weight: 500; font-size: 0.82rem; color: #64748b; }
+
+    input[type="text"], input[type="date"], input[type="number"], textarea {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      height: 48px;
+      padding: 10px 12px;
+      font-size: 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    textarea { height: auto; }
+    input[type="date"] { line-height: 24px; }
+    input:focus, textarea:focus { outline: none; border-color: var(--primary); }
+
+    .submit-btn {
+      background-color: #fe7201; color: #ffffff; border: none; border-radius: 12px;
+      padding: 16px; font-size: 1.1rem; font-weight: 800; cursor: pointer; margin-top: 6px;
+      box-shadow: 0 4px 12px rgba(254, 114, 1, 0.3);
+    }
+    .submit-btn:hover { background-color: #e06300; }
+    .submit-btn:disabled { background-color: #94a3b8; box-shadow: none; cursor: not-allowed; }
+
+    .error-banner {
+      display: none; padding: 14px; border-radius: 10px; font-weight: 700;
+      text-align: center; background: #fee2e2; color: #b91c1c; border: 2px solid #fca5a5;
+    }
+    .success-screen { display: none; padding: 40px 24px; text-align: center; }
+    .success-icon {
+      width: 68px; height: 68px; background: #dcfce7; color: var(--success);
+      border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 36px; font-weight: 900; margin-bottom: 16px;
+    }
+    .success-screen h2 { margin: 0 0 8px; color: var(--success); font-size: 1.6rem; }
+    .success-screen p { margin: 0 0 24px; color: #334155; font-size: 1rem; line-height: 1.5; }
+    .another-btn {
+      background-color: #fe7201; color: #ffffff; border: none; border-radius: 10px;
+      padding: 14px 24px; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="badge.png" alt="Matthiola JFC Badge" />
+      <h1>MATTHIOLA EXPENSES FORM</h1>
+      <p>Club Reimbursement & Expense Submission</p>
+    </header>
+
+    <div id="successScreen" class="success-screen">
+      <div class="success-icon">✓</div>
+      <h2>Expense Submitted</h2>
+      <p id="successSummary">Your expense claim has been logged and the treasurer has been notified.</p>
+      <button type="button" class="another-btn" onclick="resetForNewExpense()">Submit Another Expense</button>
+    </div>
+
+    <form id="expenseForm">
+      <div id="errorBox" class="error-banner"></div>
+
+      <div>
+        <label for="requesterName">Requester Name *</label>
+        <input type="text" id="requesterName" placeholder="Your full name" required />
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label for="sortCode">Sort Code *</label>
+          <input type="text" id="sortCode" inputmode="numeric" maxlength="8" placeholder="00-00-00" required />
+        </div>
+        <div>
+          <label for="accountNumber">Bank Acc Number *</label>
+          <input type="text" id="accountNumber" inputmode="numeric" maxlength="8" placeholder="12345678" required />
+        </div>
+      </div>
+
+      <div>
+        <label for="accountName">Bank Acc Name (Your name) *</label>
+        <input type="text" id="accountName" placeholder="Exact name on the bank account" required />
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label for="amount">Amount (£) *</label>
+          <input type="number" id="amount" step="0.01" min="0.01" placeholder="0.00" required />
+        </div>
+        <div>
+          <label for="datePaymentMade">Date payment made *</label>
+          <input type="date" id="datePaymentMade" required />
+        </div>
+      </div>
+
+      <div>
+        <label for="reason">Reason <span class="hint">(E.g. DBS, coaching course, equipment)</span> *</label>
+        <input type="text" id="reason" placeholder="E.g. DBS" required />
+      </div>
+
+      <div>
+        <label for="dateCourseCompleted">Date course completed <span class="hint">(if applicable)</span></label>
+        <input type="date" id="dateCourseCompleted" />
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Submit Expense</button>
+    </form>
+  </div>
+
+  <script>
+    // Replace with your deployed Expenses Google Apps Script Web App URL
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbweOrTJtdnfg-mgmGZePt-Npd0DVnD3C8aXeD7C7MA3N9NPhhQA15Ei-GEJLVucSSAOcw/exec';
+
+    const paymentDateInput = document.getElementById('datePaymentMade');
+
+    function getLocalTodayString() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    function setTodayIfEmpty() {
+      if (!paymentDateInput.value) {
+        paymentDateInput.value = getLocalTodayString();
+      }
+    }
+
+    paymentDateInput.value = getLocalTodayString();
+    document.addEventListener('DOMContentLoaded', setTodayIfEmpty);
+    window.addEventListener('pageshow', setTodayIfEmpty);
+    paymentDateInput.addEventListener('focus', setTodayIfEmpty);
+
+    function showError(msg) {
+      const box = document.getElementById('errorBox');
+      box.textContent = msg;
+      box.style.display = 'block';
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetForNewExpense() {
+      document.getElementById('expenseForm').reset();
+      paymentDateInput.value = getLocalTodayString();
+      document.getElementById('errorBox').style.display = 'none';
+      document.getElementById('successScreen').style.display = 'none';
+      document.getElementById('expenseForm').style.display = 'flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('expenseForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      document.getElementById('errorBox').style.display = 'none';
+      const btn = document.getElementById('submitBtn');
+
+      if (!SCRIPT_URL || SCRIPT_URL.startsWith('PASTE_')) {
+        showError('Please add your Google Apps Script Web App URL in SCRIPT_URL first.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Submitting Expense...';
+
+      const payload = {
+        requesterName: document.getElementById('requesterName').value.trim(),
+        sortCode: document.getElementById('sortCode').value.trim(),
+        accountNumber: document.getElementById('accountNumber').value.trim(),
+        accountName: document.getElementById('accountName').value.trim(),
+        amount: parseFloat(document.getElementById('amount').value).toFixed(2),
+        reason: document.getElementById('reason').value.trim(),
+        datePaymentMade: paymentDateInput.value,
+        dateCourseCompleted: document.getElementById('dateCourseCompleted').value
+      };
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          document.getElementById('successSummary').textContent =
+            `Expense of £${payload.amount} for "${payload.reason}" submitted by ${payload.requesterName}.`;
+          document.getElementById('expenseForm').style.display = 'none';
+          document.getElementById('successScreen').style.display = 'block';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          throw new Error(result.message || 'Server error');
+        }
+      } catch (err) {
+        showError('Submission failed: ' + err.message + '. Please check signal and try again.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Expense';
+      }
+    });
+  </script>
+</body>
+</html>
