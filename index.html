@@ -2,90 +2,59 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
   <title>Matthiola Expenses Form</title>
   <link rel="icon" type="image/png" href="badge.png" />
   <link rel="apple-touch-icon" href="badge.png" />
-  <meta name="theme-color" content="#fe7201" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Expenses" />
   <style>
-    :root {
-      --primary: #fe7201;
-      --primary-dark: #e06300;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --border: #cbd5e1;
-      --success: #15803d;
-    }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 12px; }
-    .container { max-width: 680px; margin: 0 auto; background: var(--card); border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; }
-    header { background: #fe7201; color: #fff; padding: 20px 16px; text-align: center; }
-    header img { width: 88px; height: auto; background: #fff; border-radius: 14px; padding: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.25); }
-    header h1 { margin: 10px 0 4px; font-size: 1.5rem; letter-spacing: 0.5px; }
-    header p { margin: 0; font-size: 0.9rem; opacity: 0.95; }
-    form { padding: 20px 16px 28px; display: flex; flex-direction: column; gap: 18px; }
-
-    .row-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: end; }
-    .row-2 > div { min-width: 0; }
-    @media (max-width: 560px) { .row-2 { grid-template-columns: minmax(0, 1fr); } }
-
-    label { display: block; font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; color: var(--text); }
-    .hint { font-weight: 500; font-size: 0.82rem; color: #64748b; }
-
-    input[type="text"], input[type="date"], input[type="number"], textarea {
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      height: 48px;
-      padding: 10px 12px;
-      font-size: 16px;
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      background: #fff;
-      color: var(--text);
-      -webkit-appearance: none;
-      appearance: none;
-    }
-    textarea { height: auto; }
-    input[type="date"] { line-height: 24px; }
-    input:focus, textarea:focus { outline: none; border-color: var(--primary); }
-
-    .submit-btn {
-      background-color: #fe7201; color: #ffffff; border: none; border-radius: 12px;
-      padding: 16px; font-size: 1.1rem; font-weight: 800; cursor: pointer; margin-top: 6px;
-      box-shadow: 0 4px 12px rgba(254, 114, 1, 0.3);
-    }
-    .submit-btn:hover { background-color: #e06300; }
-    .submit-btn:disabled { background-color: #94a3b8; box-shadow: none; cursor: not-allowed; }
-
-    .error-banner {
-      display: none; padding: 14px; border-radius: 10px; font-weight: 700;
-      text-align: center; background: #fee2e2; color: #b91c1c; border: 2px solid #fca5a5;
-    }
-    .success-screen { display: none; padding: 40px 24px; text-align: center; }
-    .success-icon {
-      width: 68px; height: 68px; background: #dcfce7; color: var(--success);
-      border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
-      font-size: 36px; font-weight: 900; margin-bottom: 16px;
-    }
-    .success-screen h2 { margin: 0 0 8px; color: var(--success); font-size: 1.6rem; }
-    .success-screen p { margin: 0 0 24px; color: #334155; font-size: 1rem; line-height: 1.5; }
-    .another-btn {
-      background-color: #fe7201; color: #ffffff; border: none; border-radius: 10px;
-      padding: 14px 24px; font-size: 1rem; font-weight: 700; cursor: pointer;
-    }
+    :root { color-scheme:light only; --primary:#fe7201; --ink:#17202e; --black:#000000; --muted:#5b6575; --line:#000000; --bg:#000000; --panel:#eef0f3; --card:#ffffff; --tint:#fff4ea; }
+    * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--ink); padding:0 0 12px; }
+    header { width:100%; background:var(--primary); border-bottom:6px solid var(--black); }
+    .header-inner { max-width:640px; margin:0 auto; display:flex; align-items:center; gap:14px; padding:18px 16px; }
+    header img { width:64px; border-radius:10px; flex:none; }
+    header h1 { margin:0 0 2px; font-size:1.35rem; line-height:1.2; color:var(--black); }
+    header p { margin:0; font-size:.9rem; font-weight:600; color:var(--black); }
+    .container { max-width:640px; margin:12px auto 0; background:var(--card); border:2px solid var(--black); border-radius:14px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,.35); }
+    form { display:flex; flex-direction:column; gap:16px; padding:18px 16px 28px; background:var(--card); }
+    .section-card { display:flex; flex-direction:column; gap:14px; background:#f8fafc; border:1.5px solid var(--black); border-radius:12px; padding:14px; }
+    .row-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:end; }
+    .row-2 > div { min-width:0; }
+    @media (max-width:520px) { .row-2 { grid-template-columns:minmax(0,1fr); } }
+    label { display:block; font-weight:600; font-size:.9rem; margin-bottom:6px; color:var(--black); }
+    .hint { font-weight:500; font-size:.82rem; color:var(--muted); }
+    input[type=text],input[type=date],input[type=number],textarea { display:block; width:100%; max-width:100%; min-width:0; height:48px; padding:10px 12px; font-size:16px; color:var(--ink); background:#ffffff; border:1.5px solid var(--black); border-radius:10px; -webkit-appearance:none; appearance:none; }
+    textarea { height:auto; min-height:104px; padding:12px 14px; resize:vertical; }
+    input[type=date] { line-height:24px; }
+    input:focus,textarea:focus,button:focus-visible { outline:3px solid var(--black); outline-offset:1px; }
+    button { cursor:pointer; color:var(--black); }
+    .submit-btn,.another-btn { background:var(--primary); color:var(--black); border:1.5px solid var(--black); border-radius:10px; padding:16px 24px; font-size:1.05rem; font-weight:800; }
+    .submit-btn { margin-top:6px; }
+    .submit-btn:disabled { background:#d5d9e0; cursor:not-allowed; }
+    .error-banner { display:none; padding:14px; border:1.5px solid #991b1b; border-radius:8px; font-weight:600; text-align:center; background:#fee2e2; color:#991b1b; }
+    .success-screen { display:none; padding:40px 24px; text-align:center; background:var(--card); }
+    .success-icon { display:inline-flex; align-items:center; justify-content:center; width:68px; height:68px; border-radius:50%; background:#dcfce7; color:#15803d; font-size:36px; font-weight:900; margin-bottom:16px; }
+    .success-screen h2 { margin:0 0 8px; color:#15803d; font-size:1.5rem; }
+    .success-screen p { margin:0 0 24px; color:var(--ink); font-size:1rem; line-height:1.5; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
+  <header>
+    <div class="header-inner">
       <img src="badge.png" alt="Matthiola JFC Badge" />
-      <h1>MATTHIOLA EXPENSES FORM</h1>
-      <p>Club Reimbursement & Expense Submission</p>
-    </header>
+      <div>
+        <h1>MATTHIOLA EXPENSES FORM</h1>
+        <p>Club reimbursement &amp; expense submission</p>
+      </div>
+    </div>
+  </header>
 
+  <div class="container">
     <div id="successScreen" class="success-screen">
       <div class="success-icon">✓</div>
       <h2>Expense Submitted</h2>
@@ -96,46 +65,50 @@
     <form id="expenseForm">
       <div id="errorBox" class="error-banner"></div>
 
-      <div>
-        <label for="requesterName">Requester Name *</label>
-        <input type="text" id="requesterName" placeholder="Your full name" required />
-      </div>
-
-      <div class="row-2">
+      <div class="section-card">
         <div>
-          <label for="sortCode">Sort Code *</label>
-          <input type="text" id="sortCode" inputmode="numeric" maxlength="8" placeholder="00-00-00" required />
+          <label for="requesterName">Requester Name *</label>
+          <input type="text" id="requesterName" placeholder="Your full name" required />
         </div>
-        <div>
-          <label for="accountNumber">Bank Acc Number *</label>
-          <input type="text" id="accountNumber" inputmode="numeric" maxlength="8" placeholder="12345678" required />
-        </div>
-      </div>
 
-      <div>
-        <label for="accountName">Bank Acc Name (Your name) *</label>
-        <input type="text" id="accountName" placeholder="Exact name on the bank account" required />
-      </div>
-
-      <div class="row-2">
-        <div>
-          <label for="amount">Amount (£) *</label>
-          <input type="number" id="amount" step="0.01" min="0.01" placeholder="0.00" required />
+        <div class="row-2">
+          <div>
+            <label for="sortCode">Sort Code *</label>
+            <input type="text" id="sortCode" inputmode="numeric" maxlength="8" placeholder="00-00-00" required />
+          </div>
+          <div>
+            <label for="accountNumber">Bank Acc Number *</label>
+            <input type="text" id="accountNumber" inputmode="numeric" maxlength="8" placeholder="12345678" required />
+          </div>
         </div>
+
         <div>
-          <label for="datePaymentMade">Date payment made *</label>
-          <input type="date" id="datePaymentMade" required />
+          <label for="accountName">Bank Acc Name (Your name) *</label>
+          <input type="text" id="accountName" placeholder="Exact name on the bank account" required />
         </div>
       </div>
 
-      <div>
-        <label for="reason">Reason <span class="hint">(E.g. DBS, coaching course, equipment)</span> *</label>
-        <input type="text" id="reason" placeholder="E.g. DBS" required />
-      </div>
+      <div class="section-card">
+        <div class="row-2">
+          <div>
+            <label for="amount">Amount (£) *</label>
+            <input type="number" id="amount" step="0.01" min="0.01" placeholder="0.00" required />
+          </div>
+          <div>
+            <label for="datePaymentMade">Date payment made *</label>
+            <input type="date" id="datePaymentMade" required />
+          </div>
+        </div>
 
-      <div>
-        <label for="dateCourseCompleted">Date course completed <span class="hint">(if applicable)</span></label>
-        <input type="date" id="dateCourseCompleted" />
+        <div>
+          <label for="reason">Reason <span class="hint">(E.g. DBS, coaching course, equipment)</span> *</label>
+          <input type="text" id="reason" placeholder="E.g. DBS" required />
+        </div>
+
+        <div>
+          <label for="dateCourseCompleted">Date course completed <span class="hint">(if applicable)</span></label>
+          <input type="date" id="dateCourseCompleted" />
+        </div>
       </div>
 
       <button type="submit" class="submit-btn" id="submitBtn">Submit Expense</button>
